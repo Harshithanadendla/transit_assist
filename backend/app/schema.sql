@@ -1,0 +1,25 @@
+CREATE TABLE IF NOT EXISTS users(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'user',
+  needs TEXT NOT NULL DEFAULT '[]', prefs TEXT NOT NULL DEFAULT '{}', contacts TEXT NOT NULL DEFAULT '[]',
+  created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS places(
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, type TEXT NOT NULL, lat REAL NOT NULL, lon REAL NOT NULL,
+  lines TEXT NOT NULL DEFAULT '[]', facilities TEXT NOT NULL DEFAULT '[]',
+  last_checked TEXT, source TEXT NOT NULL DEFAULT 'Simulated demo data');
+CREATE TABLE IF NOT EXISTS reports(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, category TEXT NOT NULL, location TEXT NOT NULL,
+  place_id TEXT, description TEXT NOT NULL, severity TEXT NOT NULL, image TEXT,
+  status TEXT NOT NULL DEFAULT 'Submitted', admin_note TEXT, occurred_at TEXT, created_at TEXT NOT NULL, simulated INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS alerts(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, type TEXT NOT NULL, title TEXT NOT NULL, place_id TEXT, place_name TEXT,
+  severity TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'active', source TEXT NOT NULL, created_at TEXT NOT NULL, resolved_at TEXT);
+CREATE TABLE IF NOT EXISTS notifications(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, type TEXT NOT NULL, title TEXT NOT NULL,
+  body TEXT, read INTEGER DEFAULT 0, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS journeys(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, origin TEXT, destination TEXT, mode TEXT,
+  minutes INTEGER, minutes_saved INTEGER DEFAULT 0, status TEXT, simulated INTEGER DEFAULT 0, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS emergencies(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, status TEXT NOT NULL, note TEXT,
+  lat REAL, lon REAL, created_at TEXT NOT NULL, cancelled_at TEXT);

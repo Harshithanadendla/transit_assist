@@ -1,0 +1,12 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+bcrypt==4.2.0
+PyJWT==2.9.0
+python-dotenv==1.0.1
+Pillow>=10.4.0
+httpx==0.27.2
+psycopg[binary]==3.2.3
+# Optional AI scanner (YOLO). Uncomment to enable real object detection:
+# ultralytics>=8.2
+# opencv-python>=4.9
