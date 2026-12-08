@@ -19,7 +19,7 @@ SECRET = os.getenv("SECRET_KEY") or secrets.token_urlsafe(48)
 if not os.getenv("SECRET_KEY"):
     print("WARNING: SECRET_KEY not set - using a random key; logins reset on restart. See .env.example")
 DB_PATH = os.getenv("DATABASE_PATH", str(BASE / "accessaid.db"))
-DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+DATABASE_URL = os.getenv("POSTGRES_URL", "").strip()
 TRANSIT_API_CONTACT = os.getenv("TRANSIT_API_CONTACT", "http://localhost:5173/").strip()
 IS_VERCEL = os.getenv("VERCEL") == "1"
 UPLOADS = Path(os.getenv("UPLOADS_PATH", "/tmp/accessaid-uploads" if IS_VERCEL else str(BASE / "uploads")))
